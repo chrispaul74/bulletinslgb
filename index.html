@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bulletins LGB – Juin 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue: #005AA4;
+  --blue-light: #E6F1FB;
+  --gold: #B87A1A;
+  --gold-light: #FEF5E4;
+  --green: #1D6A3A;
+  --green-light: #EAF4EE;
+  --teal: #0F6E56;
+  --teal-light: #E1F5EE;
+  --red: #A32D2D;
+  --red-light: #FCEBEB;
+  --purple: #6B3FA0;
+  --purple-light: #F0EAFB;
+  --indigo: #3A4FA0;
+  --indigo-light: #EAECfb;
+  --text: #1C1C1A;
+  --muted: #6B6A65;
+  --border: rgba(0,0,0,0.10);
+  --bg: #F7F4EF;
+  --white: #FFFFFF;
+  --radius: 16px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.07), 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-hover: 0 8px 28px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.07);
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 40px;
+  display: flex; align-items: center; gap: 20px;
+}
+.logo-circle {
+  width: 48px; height: 48px; background: var(--blue);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.logo-circle svg { width: 24px; height: 24px; fill: white; }
+.header-text h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px; font-weight: 400; letter-spacing: -0.3px; line-height: 1.2;
+}
+.header-text p { font-size: 13px; color: var(--muted); margin-top: 2px; font-weight: 300; }
+.tag {
+  margin-left: auto; background: var(--blue-light); color: var(--blue);
+  font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 100px;
+}
+
+/* MAIN */
+main { max-width: 960px; margin: 0 auto; padding: 44px 32px 24px; }
+
+.intro { text-align: center; margin-bottom: 48px; }
+.intro h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px; font-weight: 400; letter-spacing: -0.5px; line-height: 1.2;
+}
+.intro p { margin-top: 10px; font-size: 15px; color: var(--muted); font-weight: 300; }
+
+.section-group { margin-bottom: 40px; }
+.section-label {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 16px; padding-left: 4px;
+}
+.cards-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;
+}
+
+/* CARD */
+.card {
+  background: var(--white); border-radius: var(--radius);
+  border: 1px solid var(--border); box-shadow: var(--shadow);
+  padding: 26px 26px 22px; display: flex; flex-direction: column; gap: 14px;
+  position: relative; overflow: hidden;
+}
+.card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.card--blue::before  { background: var(--blue); }
+.card--gold::before  { background: var(--gold); }
+.card--green::before { background: var(--green); }
+.card--teal::before  { background: var(--teal); }
+.card--purple::before { background: var(--purple); }
+.card--indigo::before { background: var(--indigo); }
+
+.card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.card-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+}
+.card--blue  .card-icon { background: var(--blue-light); }
+.card--gold  .card-icon { background: var(--gold-light); }
+.card--green .card-icon { background: var(--green-light); }
+.card--teal  .card-icon { background: var(--teal-light); }
+.card--purple .card-icon { background: var(--purple-light); }
+.card--indigo .card-icon { background: var(--indigo-light); }
+
+.card-badge {
+  font-size: 11px; font-weight: 500; padding: 4px 10px;
+  border-radius: 100px; letter-spacing: 0.04em; white-space: nowrap;
+}
+.card--blue  .card-badge { background: var(--blue-light);  color: var(--blue); }
+.card--gold  .card-badge { background: var(--gold-light);  color: var(--gold); }
+.card--green .card-badge { background: var(--green-light); color: var(--green); }
+.card--teal  .card-badge { background: var(--teal-light);  color: var(--teal); }
+.card--purple .card-badge { background: var(--purple-light); color: var(--purple); }
+.card--indigo .card-badge { background: var(--indigo-light); color: var(--indigo); }
+
+.card-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 19px; font-weight: 400; line-height: 1.25; letter-spacing: -0.2px;
+}
+.card-sub { font-size: 13px; color: var(--muted); font-weight: 300; }
+
+.card-teacher {
+  display: flex; align-items: center; gap: 10px;
+  padding-top: 12px; border-top: 1px solid var(--border);
+}
+.teacher-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 500; flex-shrink: 0;
+}
+.card--blue  .teacher-avatar { background: var(--blue-light);  color: var(--blue); }
+.card--gold  .teacher-avatar { background: var(--gold-light);  color: var(--gold); }
+.card--green .teacher-avatar { background: var(--green-light); color: var(--green); }
+.card--teal  .teacher-avatar { background: var(--teal-light);  color: var(--teal); }
+.card--purple .teacher-avatar { background: var(--purple-light); color: var(--purple); }
+.card--indigo .teacher-avatar { background: var(--indigo-light); color: var(--indigo); }
+.teacher-name { font-size: 13px; font-weight: 500; }
+.teacher-role { font-size: 11px; color: var(--muted); font-weight: 300; }
+
+/* ÉLÈVES LIST */
+.eleves-section {
+  display: none; flex-direction: column; gap: 5px;
+  max-height: 300px; overflow-y: auto; padding-right: 2px;
+}
+.eleves-section.visible { display: flex; }
+
+.eleves-count {
+  font-size: 11px; color: var(--muted); font-weight: 400;
+  padding: 2px 2px 4px; border-bottom: 1px solid var(--border); margin-bottom: 2px;
+}
+
+.eleve-btn {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; padding: 8px 11px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--bg);
+  font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--text);
+  cursor: pointer; text-decoration: none; transition: all 0.13s ease; text-align: left;
+}
+.eleve-btn:hover { background: var(--white); }
+.card--blue  .eleve-btn:hover { border-color: var(--blue);  color: var(--blue); }
+.card--gold  .eleve-btn:hover { border-color: var(--gold);  color: var(--gold); }
+.card--green .eleve-btn:hover { border-color: var(--green); color: var(--green); }
+.card--teal  .eleve-btn:hover { border-color: var(--teal);  color: var(--teal); }
+.card--purple .eleve-btn:hover { border-color: var(--purple); color: var(--purple); }
+.card--indigo .eleve-btn:hover { border-color: var(--indigo); color: var(--indigo); }
+.eleve-arrow { font-size: 13px; opacity: 0.35; transition: opacity 0.13s; }
+.eleve-btn:hover .eleve-arrow { opacity: 1; }
+
+.eleves-section::-webkit-scrollbar { width: 4px; }
+.eleves-section::-webkit-scrollbar-track { background: transparent; }
+.eleves-section::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* BOTTOM ACTION BAR */
+.action-bar {
+  max-width: 960px; margin: 0 auto 64px;
+  padding: 0 32px;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+  padding: 12px 24px; border-radius: 100px;
+  border: none; background: var(--blue); color: white;
+  cursor: pointer; transition: all 0.15s ease; box-shadow: 0 2px 8px rgba(0,90,164,0.25);
+}
+.btn-primary:hover { background: #004a8a; box-shadow: 0 4px 14px rgba(0,90,164,0.35); transform: translateY(-1px); }
+.btn-primary svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+.btn-danger {
+  display: none; align-items: center; gap: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+  padding: 12px 24px; border-radius: 100px;
+  border: 1.5px solid var(--red); background: transparent; color: var(--red);
+  cursor: pointer; transition: all 0.15s ease;
+}
+.btn-danger.visible { display: inline-flex; }
+.btn-danger:hover { background: var(--red-light); }
+.btn-danger svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* MODAL BASE */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--white); border-radius: 20px; padding: 36px;
+  width: 100%; max-width: 480px; margin: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  transform: translateY(12px); transition: transform 0.2s ease;
+}
+.modal-overlay.open .modal { transform: translateY(0); }
+.modal h3 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px; font-weight: 400; margin-bottom: 8px;
+}
+.modal-desc { font-size: 14px; color: var(--muted); font-weight: 300; line-height: 1.6; margin-bottom: 24px; }
+.modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+
+.btn-cancel {
+  padding: 9px 20px; border-radius: 100px;
+  border: 1px solid var(--border); background: transparent;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; cursor: pointer;
+  color: var(--muted); transition: background 0.14s;
+}
+.btn-cancel:hover { background: var(--bg); }
+
+/* LOAD MODAL */
+.drop-zone {
+  border: 2px dashed var(--border); border-radius: 14px;
+  padding: 36px 24px; text-align: center; cursor: pointer;
+  transition: all 0.15s ease; background: var(--bg); position: relative;
+}
+.drop-zone:hover, .drop-zone.drag-over { border-color: var(--blue); background: var(--blue-light); }
+.drop-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.drop-icon { font-size: 32px; margin-bottom: 10px; }
+.drop-zone p { font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.drop-zone span { font-size: 12px; color: var(--blue); font-weight: 500; }
+.status-msg { font-size: 13px; margin-top: 12px; text-align: center; min-height: 20px; color: var(--muted); }
+.status-msg.ok  { color: var(--green); }
+.status-msg.err { color: var(--red); }
+.progress-bar-wrap {
+  display: none; margin-top: 10px; background: var(--border);
+  border-radius: 100px; height: 6px; overflow: hidden;
+}
+.progress-bar-wrap.visible { display: block; }
+.progress-bar-inner {
+  height: 100%; background: var(--blue); border-radius: 100px;
+  transition: width 0.3s ease; width: 0%;
+}
+
+/* DELETE MODAL */
+.class-list { display: flex; flex-direction: column; gap: 8px; }
+
+.class-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--bg);
+}
+.class-row-info { display: flex; flex-direction: column; gap: 2px; }
+.class-row-code { font-size: 13px; font-weight: 500; }
+.class-row-detail { font-size: 12px; color: var(--muted); font-weight: 300; }
+
+.btn-delete-one {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+  padding: 6px 12px; border-radius: 100px;
+  border: 1px solid var(--red); color: var(--red); background: transparent;
+  cursor: pointer; transition: background 0.13s ease; white-space: nowrap;
+}
+.btn-delete-one:hover { background: var(--red-light); }
+.btn-delete-one svg { width: 12px; height: 12px; }
+
+.no-classes {
+  text-align: center; padding: 20px 0;
+  font-size: 14px; color: var(--muted); font-weight: 300;
+}
+
+footer {
+  text-align: center; font-size: 12px; color: var(--muted);
+  font-weight: 300; padding: 0 0 32px;
+}
+
+@media (max-width: 600px) {
+  header { padding: 18px 20px; flex-wrap: wrap; gap: 10px; }
+  main { padding: 28px 16px 24px; }
+  .action-bar { padding: 0 16px; margin-bottom: 48px; }
+  .intro h2 { font-size: 26px; }
+  .tag { margin-left: 0; }
+  .cards-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-circle">
+    <svg viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82z"/></svg>
+  </div>
+  <div class="header-text">
+    <h1>Bulletins LGB</h1>
+    <p>École internationale de Genève · La Grande Boissière</p>
+  </div>
+  <span class="tag">Juin 2026</span>
+</header>
+
+<main>
+  <div class="intro">
+    <h2>Choisir un template de référence</h2>
+    <p>Sélectionnez la classe pour accéder au bulletin modèle, ou chargez les listes pour accéder à tous les bulletins.</p>
+  </div>
+
+  <!-- Section francophone -->
+  <div class="section-group" id="section-fr">
+    <div class="section-label">🇫🇷 Section francophone</div>
+    <div class="cards-grid">
+
+      <div class="card card--blue" id="card-BF93a">
+        <div class="card-header">
+          <div class="card-icon">🌸</div>
+          <span class="card-badge">PP1 · Français</span>
+        </div>
+        <div>
+          <div class="card-title">Pré-Primaire 1</div>
+          <div class="card-sub" id="sub-BF93a"></div>
+        </div>
+        <div class="card-teacher" id="teacher-BF93a" style="display:none;">
+          <div class="teacher-avatar" id="avatar-BF93a">VE</div>
+          <div>
+            <div class="teacher-name" id="tname-BF93a">Mme Van Ermengem</div>
+            <div class="teacher-role">Maîtresse de classe</div>
+          </div>
+        </div>
+        <div class="eleves-section" id="eleves-BF93a"></div>
+      </div>
+
+      <div class="card card--gold" id="card-BF94a">
+        <div class="card-header">
+          <div class="card-icon">🌻</div>
+          <span class="card-badge">PP2 · Français</span>
+        </div>
+        <div>
+          <div class="card-title">Pré-Primaire 2</div>
+          <div class="card-sub" id="sub-BF94a"></div>
+        </div>
+        <div class="card-teacher" id="teacher-BF94a" style="display:none;">
+          <div class="teacher-avatar" id="avatar-BF94a">AR</div>
+          <div>
+            <div class="teacher-name" id="tname-BF94a">Mme Armand</div>
+            <div class="teacher-role">Maîtresse de classe</div>
+          </div>
+        </div>
+        <div class="eleves-section" id="eleves-BF94a"></div>
+      </div>
+
+      <div class="card card--purple" id="card-BF01a">
+        <div class="card-header">
+          <div class="card-icon">🔮</div>
+          <span class="card-badge">Classe 1 · Français</span>
+        </div>
+        <div>
+          <div class="card-title">Classe 1</div>
+          <div class="card-sub" id="sub-BF01a"></div>
+        </div>
+        <div class="card-teacher" id="teacher-BF01a" style="display:none;">
+          <div class="teacher-avatar" id="avatar-BF01a"></div>
+          <div>
+            <div class="teacher-name" id="tname-BF01a"></div>
+            <div class="teacher-role">Maîtresse de classe</div>
+          </div>
+        </div>
+        <div class="eleves-section" id="eleves-BF01a"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Section anglophone -->
+  <div class="section-group" id="section-en">
+    <div class="section-label">🇬🇧 Section anglophone</div>
+    <div class="cards-grid">
+
+      <div class="card card--green" id="card-BE93a">
+        <div class="card-header">
+          <div class="card-icon">🌿</div>
+          <span class="card-badge">PP1 · English</span>
+        </div>
+        <div>
+          <div class="card-title">Pré-Primaire 1</div>
+          <div class="card-sub" id="sub-BE93a"></div>
+        </div>
+        <div class="card-teacher" id="teacher-BE93a" style="display:none;">
+          <div class="teacher-avatar" id="avatar-BE93a">VT</div>
+          <div>
+            <div class="teacher-name" id="tname-BE93a">Mrs Veith</div>
+            <div class="teacher-role">Class teacher</div>
+          </div>
+        </div>
+        <div class="eleves-section" id="eleves-BE93a"></div>
+      </div>
+
+      <div class="card card--teal" id="card-BE94a">
+        <div class="card-header">
+          <div class="card-icon">🌊</div>
+          <span class="card-badge">PP2 · English</span>
+        </div>
+        <div>
+          <div class="card-title">Pré-Primaire 2</div>
+          <div class="card-sub" id="sub-BE94a"></div>
+        </div>
+        <div class="card-teacher" id="teacher-BE94a" style="display:none;">
+          <div class="teacher-avatar" id="avatar-BE94a">ME</div>
+          <div>
+            <div class="teacher-name" id="tname-BE94a">Meszaros</div>
+            <div class="teacher-role">Class teacher</div>
+          </div>
+        </div>
+        <div class="eleves-section" id="eleves-BE94a"></div>
+      </div>
+
+      <div class="card card--indigo" id="card-BE01a">
+        <div class="card-header">
+          <div class="card-icon">🌌</div>
+          <span class="card-badge">Year 1 · English</span>
+        </div>
+        <div>
+          <div class="card-title">Year One</div>
+          <div class="card-sub" id="sub-BE01a"></div>
+        </div>
+        <div class="card-teacher" id="teacher-BE01a" style="display:none;">
+          <div class="teacher-avatar" id="avatar-BE01a"></div>
+          <div>
+            <div class="teacher-name" id="tname-BE01a"></div>
+            <div class="teacher-role">Class teacher</div>
+          </div>
+        </div>
+        <div class="eleves-section" id="eleves-BE01a"></div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- ACTION BAR -->
+<div class="action-bar">
+  <button class="btn-primary" onclick="openLoadModal()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+      <polyline points="7 10 12 15 17 10"/>
+      <line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>
+    Charger les listes de classes
+  </button>
+
+  <button class="btn-secondary" id="btn-load-sheet" onclick="loadFromSheet()" style="background:var(--blue);color:white;border:none;padding:10px 18px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;align-items:center;gap:8px;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;">
+      <path d="M3 15v4a2 2 0 002 2h14a2 2 0 002-2v-4"/>
+      <polyline points="17 8 12 3 7 8"/>
+      <line x1="12" y1="3" x2="12" y2="15"/>
+    </svg>
+    Charger depuis le Sheet
+  </button>
+
+  <button class="btn-danger" id="btn-delete" onclick="openDeleteModal()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="3 6 5 6 21 6"/>
+      <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
+      <path d="M10 11v6M14 11v6"/>
+      <path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/>
+    </svg>
+    Effacer des classes
+  </button>
+</div>
+
+<footer>École internationale de Genève · La Grande Boissière &nbsp;·&nbsp; Juin 2026</footer>
+
+<!-- MODAL CHARGEMENT -->
+<div class="modal-overlay" id="load-overlay" onclick="handleOverlayClick(event,'load-overlay')">
+  <div class="modal">
+    <h3>Charger les listes de classes</h3>
+    <p class="modal-desc">Importez le fichier Excel exporté depuis Google Sheets. Le fichier doit contenir les colonnes <strong>School ID</strong>, <strong>Surname</strong> et <strong>Forename</strong>. Toutes les classes reconnues seront chargées automatiquement.</p>
+    <div class="drop-zone" id="drop-zone">
+      <input type="file" id="file-input" accept=".xlsx,.xls,.csv" onchange="handleFile(event)">
+      <div class="drop-icon">📂</div>
+      <p>Glissez-déposez votre fichier ici</p>
+      <span>ou cliquez pour parcourir &nbsp;·&nbsp; .xlsx · .xls · .csv</span>
+    </div>
+    <div class="status-msg" id="status-msg"></div>
+    <div class="progress-bar-wrap" id="progress-wrap">
+      <div class="progress-bar-inner" id="progress-bar"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('load-overlay')">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SUPPRESSION -->
+<div class="modal-overlay" id="delete-overlay" onclick="handleOverlayClick(event,'delete-overlay')">
+  <div class="modal">
+    <h3>Effacer des classes</h3>
+    <p class="modal-desc">Sélectionnez la ou les classes que vous souhaitez supprimer de l'affichage.</p>
+    <div class="class-list" id="class-list"></div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('delete-overlay')">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const BASE_URL = 'https://bulletins-2-eight.vercel.app/';
+const loadedForms = {};
+
+// ── PERSIST CLASSES IN LOCALSTORAGE ──────────────────────────────────────────
+function saveFormsToStorage() {
+  try {
+    // Don't save student objects (too big) — save only metadata
+    const meta = {};
+    Object.entries(loadedForms).forEach(([fc, {students, teacher}]) => {
+      meta[fc] = { teacher, students };
+    });
+    localStorage.setItem('lgb_loaded_forms', JSON.stringify(meta));
+  } catch(e) {}
+}
+
+function restoreFormsFromStorage() {
+  try {
+    const raw = localStorage.getItem('lgb_loaded_forms');
+    if (!raw) return;
+    const meta = JSON.parse(raw);
+    Object.entries(meta).forEach(([fc, {teacher, students}]) => {
+      if (!students || !students.length) return;
+      loadedForms[fc] = { students, teacher };
+      ensureCard(fc, teacher);
+      renderStudents(fc, students, teacher);
+    });
+    updateDeleteButton();
+  } catch(e) {}
+}
+
+// Définition statique des 6 niveaux de base (une carte par niveau/section)
+// Les "b" seront créées dynamiquement à l'import
+const BASE_CARDS = {
+  'BF93a': { label: 'Pré-Primaire 1', badge: 'PP1 · Français',   icon: '🌸', color: 'blue',   role: 'Maîtresse de classe', section: 'fr' },
+  'BF94a': { label: 'Pré-Primaire 2', badge: 'PP2 · Français',   icon: '🌻', color: 'gold',   role: 'Maîtresse de classe', section: 'fr' },
+  'BF01a': { label: 'Classe 1',       badge: 'Classe 1 · Français', icon: '🔮', color: 'purple', role: 'Maîtresse de classe', section: 'fr' },
+  'BE93a': { label: 'Pré-Primaire 1', badge: 'PP1 · English',    icon: '🌿', color: 'green',  role: 'Class teacher',       section: 'en' },
+  'BE94a': { label: 'Pré-Primaire 2', badge: 'PP2 · English',    icon: '🌊', color: 'teal',   role: 'Class teacher',       section: 'en' },
+  'BE01a': { label: 'Year One',       badge: 'Year 1 · English', icon: '🌌', color: 'indigo', role: 'Class teacher',       section: 'en' },
+};
+
+// Icônes pour les doublons
+const EXTRA_ICONS = { fr: { PP2: '🌼', C1: '✨' }, en: { PP2: '🌬️', Y1: '⭐' } };
+
+/* ── MODALS ── */
+function openLoadModal() {
+  document.getElementById('status-msg').textContent = '';
+  document.getElementById('status-msg').className = 'status-msg';
+  document.getElementById('file-input').value = '';
+  document.getElementById('progress-wrap').classList.remove('visible');
+  document.getElementById('progress-bar').style.width = '0%';
+  document.getElementById('load-overlay').classList.add('open');
+}
+
+function openDeleteModal() {
+  renderDeleteList();
+  document.getElementById('delete-overlay').classList.add('open');
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function handleOverlayClick(e, id) {
+  if (e.target === document.getElementById(id)) closeModal(id);
+}
+
+/* ── DRAG & DROP ── */
+const dz = document.getElementById('drop-zone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('drag-over');
+  if (e.dataTransfer.files[0]) processFile(e.dataTransfer.files[0]);
+});
+function handleFile(e) { if (e.target.files[0]) processFile(e.target.files[0]); }
+
+/* ── EXTRACT TEACHER NAME from "BF01b Form List - Mrs Yezli (YIF)" ── */
+function extractTeacher(formValue) {
+  // Match everything after " - " and before optional " (XXX)"
+  const m = formValue.match(/\s*-\s*(.+?)(?:\s*\([^)]*\))?\s*$/);
+  return m ? m[1].trim() : '';
+}
+
+function extractFormCode(formValue) {
+  // Match code like BF01b at start
+  const m = formValue.match(/^([A-Z]{2}\d{2}[a-z])/);
+  return m ? m[1] : null;
+}
+
+function initials(name) {
+  if (!name) return '?';
+  return name.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
+}
+
+/* ── PARSE FILE ── */
+/* ── TEMPLATE MAPPING ── */
+const TEMPLATE_MAP = {
+  'BF93': 'pp1-fr', 'BF94': 'pp2-fr', 'BF01': 'classe1-fr',
+  'BE93': 'pp1-en', 'BE94': 'pp2-en', 'BE01': 'classe1-en',
+};
+function templateForForm(fc) {
+  return TEMPLATE_MAP[fc.slice(0, 4)] || null;
+}
+
+/* ── FORMAT DATE ── */
+function formatDOB(raw) {
+  if (!raw) return '';
+  // Excel serial date number
+  if (typeof raw === 'number') {
+    const d = new Date(Math.round((raw - 25569) * 86400 * 1000));
+    const day = String(d.getUTCDate()).padStart(2, '0');
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return `${day}-${months[d.getUTCMonth()]}-${d.getUTCFullYear()}`;
+  }
+  // Remove age calculation like "(4.4)" or "(5.2)" or "(3)" appended to date
+  return String(raw).trim().replace(/\s*\(\d+(\.\d+)?\)\s*$/, '');
+}
+
+/* ── GENERATE & SAVE ONE BULLETIN ── */
+const templateCache = {};
+async function generateBulletin(student) {
+  const { id, forename, surname, dob, formCode, teacher } = student;
+  const tplName = templateForForm(formCode);
+  if (!tplName) { console.warn('No template for', formCode); return; }
+
+  // Fetch template (cached) — always keep the ORIGINAL unmodified HTML
+  if (!templateCache[tplName]) {
+    const r = await fetch(BASE_URL + tplName + '.html');
+    if (!r.ok) throw new Error(`Template ${tplName}.html not found`);
+    templateCache[tplName] = await r.text();
+  }
+  // Always start from the original cached template, never from a modified copy
+  let html = templateCache[tplName];
+
+  const fullName = capitalize(forename) + ' ' + surname.toUpperCase();
+
+  // Helper: set value of an input by id in HTML string (handles any attribute order)
+  function setInputValue(html, id, val) {
+    // Escape special regex chars in val
+    const escaped = val.replace(/[&"<>]/g, c => ({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c]));
+    // Match <input ...id="ID"... value="..."> or <input ...value="..."...id="ID"...>
+    return html.replace(
+      new RegExp(`(<input[^>]*id="${id}"[^>]*value=")[^"]*(")`),
+      `$1${escaped}$2`
+    ).replace(
+      new RegExp(`(<input[^>]*value=")[^"]*("[^>]*id="${id}"[^>]*>)`),
+      `$1${escaped}$2`
+    );
+  }
+
+  html = html.replace(
+    /(<meta name="school-id" content=")[^"]*(")/,
+    `$1${id}$2`
+  );
+  html = setInputValue(html, 'nom-eleve-top', fullName);
+  html = setInputValue(html, 'nom-eleve',     fullName);
+  html = setInputValue(html, 'ddn',           formatDOB(dob));
+  html = setInputValue(html, 'enseignante',   teacher);
+  html = setInputValue(html, 'teacher',       teacher);
+  html = setInputValue(html, 'classe',        formCode);
+
+  // Build structured payload for Apps Script
+  const structuredPayload = {
+    type: 'save_to_sheet',
+    schoolId: id,
+    nom: fullName,
+    classe: formCode,
+    payload: {
+      inputs: {
+        'nom-eleve-top': fullName,
+        'nom-eleve':     fullName,
+        'ddn':           formatDOB(dob),
+        'enseignante':   teacher,
+        'teacher':       teacher,
+        'classe':        formCode,
+      },
+      editables: {},
+      images: {}
+    }
+  };
+
+  const resp = await fetch('/api/save', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(structuredPayload),
+  });
+  if (!resp.ok) throw new Error(`Save failed for ${id}`);
+  return id;
+}
+
+/* ── BATCH GENERATE WITH PROGRESS ── */
+async function generateAllBulletins(allStudents, statusEl) {
+  const total = allStudents.length;
+  let done = 0, errors = 0;
+  const wrap = document.getElementById('progress-wrap');
+  const bar  = document.getElementById('progress-bar');
+  wrap.classList.add('visible');
+
+  for (let i = 0; i < allStudents.length; i += 5) {
+    const batch = allStudents.slice(i, i + 5);
+    await Promise.all(batch.map(async s => {
+      try {
+        await generateBulletin(s);
+      } catch(e) {
+        console.error(e);
+        errors++;
+      }
+      done++;
+      bar.style.width = Math.round(done / total * 100) + '%';
+      statusEl.textContent = `Génération des bulletins… ${done}/${total}${errors ? ` · ⚠️ ${errors} erreur(s)` : ''}`;
+    }));
+  }
+  return { done, errors };
+}
+
+function processFile(file) {
+  const status = document.getElementById('status-msg');
+  status.textContent = 'Lecture du fichier…';
+  status.className = 'status-msg';
+
+  const reader = new FileReader();
+  reader.onload = async function(e) {
+    try {
+      const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+      const allData = {}; // formCode → { students: [], teacher: '' }
+
+      wb.SheetNames.forEach(sheetName => {
+        const ws = wb.Sheets[sheetName];
+        const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+
+        let headerIdx = -1, idCol = -1, surnameCol = -1, forenameCol = -1, formCol = -1, dobCol = -1;
+        for (let i = 0; i < rows.length; i++) {
+          const row = rows[i].map(c => String(c).trim());
+          const idIdx = row.findIndex(c => c === 'School ID');
+          if (idIdx !== -1) {
+            headerIdx = i; idCol = idIdx;
+            surnameCol  = row.findIndex(c => c.toLowerCase().includes('surname'));
+            forenameCol = row.findIndex(c => c.toLowerCase().includes('forename') || c.toLowerCase().includes('firstname'));
+            formCol     = row.findIndex(c => c.toLowerCase() === 'form');
+            dobCol      = row.findIndex(c => c.toLowerCase().includes('birth') || c.toLowerCase().includes('dob') || c.toLowerCase() === 'date of birth');
+            break;
+          }
+        }
+        if (headerIdx === -1 || idCol === -1) return;
+
+        // Extract form code from sheet name (most reliable source)
+        // Sheet names are like "BF94a - (4)"
+        const sheetCodeMatch = sheetName.match(/^([A-Z]{2}\d{2}[a-z])/);
+        let sheetFormCode = sheetCodeMatch ? sheetCodeMatch[1] : null;
+        let sheetTeacher = '';
+
+        // Find teacher name from row 0 (always before the column headers)
+        if (rows.length > 0) {
+          const rowStr = rows[0].join(' ');
+          const teacherMatch = rowStr.match(/Form List\s*[-–]\s*(.+?)(?:\s*\([^)]*\))?(?:\s*[-–][^-–]*)?$/i);
+          if (teacherMatch) sheetTeacher = teacherMatch[1].trim();
+        }
+        // Parse all students
+        for (let i = headerIdx + 1; i < rows.length; i++) {
+          const row = rows[i];
+          const id = String(row[idCol] || '').trim();
+          if (!id || isNaN(id)) continue;
+          const surname  = String(row[surnameCol]  || '').trim();
+          const forename = String(row[forenameCol] || '').trim();
+          const formVal  = formCol !== -1 ? String(row[formCol] || '').trim() : '';
+          // Use sheet-level form code as primary — don't let per-row Form column override it
+          const fc = sheetFormCode || extractFormCode(formVal) || sheetName.replace(/\s.*/, '');
+          const dob      = dobCol !== -1 ? row[dobCol] : '';
+          if (!fc) continue;
+          if (!allData[fc]) allData[fc] = { students: [], teacher: sheetTeacher };
+          allData[fc].students.push({ id, surname, forename, dob, formCode: fc, teacher: sheetTeacher });
+        }
+      });
+
+      const found = Object.keys(allData);
+      if (found.length === 0) {
+        status.textContent = '⚠️ Aucune classe reconnue dans ce fichier.';
+        status.className = 'status-msg err';
+        return;
+      }
+
+      // Don't clear localStorage — merge new data with existing
+      // Store all student data in sessionStorage for direct access by bulletin.html
+      sessionStorage.removeItem('lgb_all_students');
+
+      // 1. Render cards immediately
+      found.forEach(fc => {
+        const { students, teacher } = allData[fc];
+        loadedForms[fc] = { students, teacher };
+        ensureCard(fc, teacher);
+        renderStudents(fc, students, teacher);
+      });
+      updateDeleteButton();
+      saveFormsToStorage();
+
+      // Store all student data in sessionStorage for bulletin pre-fill
+      const allStudentsMap = {};
+      found.forEach(fc => {
+        allData[fc].students.forEach(s => {
+          allStudentsMap[s.id] = s;
+        });
+      });
+      try { sessionStorage.setItem('lgb_all_students', JSON.stringify(allStudentsMap)); } catch(e) {}
+
+      const total = found.reduce((s, f) => s + allData[f].students.length, 0);
+      status.textContent = `✓ ${total} élève(s) chargé(s). Génération des bulletins…`;
+      status.className = 'status-msg ok';
+
+      // 2. Generate bulletins in background
+      const allStudents = found.flatMap(fc => allData[fc].students);
+      const { done, errors } = await generateAllBulletins(allStudents, status);
+
+      const errMsg = errors ? ` · ⚠️ ${errors} erreur(s)` : '';
+      status.textContent = `✓ ${done} bulletin(s) générés${errMsg}`;
+      setTimeout(() => closeModal('load-overlay'), 2000);
+
+    } catch(err) {
+      status.textContent = '⚠️ Erreur : ' + err.message;
+      status.className = 'status-msg err';
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+/* ── ENSURE CARD EXISTS (creates "b" cards dynamically) ── */
+// Sort order within each grid: PP1a, PP1b, PP2a, PP2b, C1a, C1b
+function cardPriority(fc) {
+  const level = fc.slice(2, 4); // '93','94','01'
+  const suffix = fc.slice(-1);  // 'a','b'
+  const lo = { '93': 0, '94': 2, '01': 4 };
+  const so = { 'a': 0, 'b': 1 };
+  return (lo[level] ?? 6) + (so[suffix] ?? 0);
+}
+
+function ensureCard(fc, teacher) {
+  if (document.getElementById('card-' + fc)) return;
+
+  const baseCode = fc.slice(0, -1) + 'a';
+  const baseMeta = BASE_CARDS[baseCode];
+  if (!baseMeta) return;
+
+  const sectionId = baseMeta.section === 'fr' ? 'section-fr' : 'section-en';
+  const grid = document.querySelector('#' + sectionId + ' .cards-grid');
+  if (!grid) return;
+
+  let icon = '✨';
+  if (fc.startsWith('BF94')) icon = '🌼';
+  if (fc.startsWith('BE94')) icon = '🌬️';
+  if (fc.startsWith('BE01')) icon = '⭐';
+
+  const card = document.createElement('div');
+  card.className = `card card--${baseMeta.color}`;
+  card.id = 'card-' + fc;
+  card.innerHTML = `
+    <div class="card-header">
+      <div class="card-icon">${icon}</div>
+      <span class="card-badge">${baseMeta.badge}</span>
+    </div>
+    <div>
+      <div class="card-title">${baseMeta.label}</div>
+      <div class="card-sub" id="sub-${fc}"></div>
+    </div>
+    <div class="card-teacher" id="teacher-${fc}" style="display:none;">
+      <div class="teacher-avatar" id="avatar-${fc}">${initials(teacher)}</div>
+      <div>
+        <div class="teacher-name" id="tname-${fc}">${teacher}</div>
+        <div class="teacher-role">${baseMeta.role}</div>
+      </div>
+    </div>
+    <div class="eleves-section" id="eleves-${fc}"></div>`;
+
+  // Insert in sorted position (PP1a < PP1b < PP2a < PP2b < C1a < C1b)
+  const myPriority = cardPriority(fc);
+  const siblings = Array.from(grid.querySelectorAll('.card'));
+  const insertBefore = siblings.find(s => cardPriority(s.id.replace('card-', '')) > myPriority);
+  if (insertBefore) grid.insertBefore(card, insertBefore);
+  else grid.appendChild(card);
+}
+
+/* ── RENDER STUDENTS ── */
+function renderStudents(formCode, students, teacher) {
+  const container = document.getElementById('eleves-' + formCode);
+  if (!container) return;
+
+  students.sort((a, b) => a.surname.localeCompare(b.surname, 'fr'));
+  container.innerHTML = '';
+
+  const countEl = document.createElement('div');
+  countEl.className = 'eleves-count';
+  countEl.textContent = students.length + ' élève' + (students.length > 1 ? 's' : '');
+  container.appendChild(countEl);
+
+  students.forEach(s => {
+    const a = document.createElement('a');
+    a.className = 'eleve-btn';
+    a.href = BASE_URL + 'bulletin.html?id=' + s.id;
+    // Same tab so sessionStorage is shared with bulletin.html
+    a.rel = 'noopener';
+    const name = document.createElement('span');
+    name.textContent = capitalize(s.forename) + ' ' + s.surname.toUpperCase();
+    const arrow = document.createElement('span');
+    arrow.className = 'eleve-arrow';
+    arrow.textContent = '→';
+    a.appendChild(name); a.appendChild(arrow);
+    container.appendChild(a);
+  });
+
+  const subEl = document.getElementById('sub-' + formCode);
+  if (subEl) subEl.textContent = 'Classe ' + formCode + ' · ' + students.length + ' élèves';
+
+  // Show teacher block with name from Excel
+  const teacherEl = document.getElementById('teacher-' + formCode);
+  if (teacherEl && teacher) {
+    teacherEl.style.display = 'flex';
+    const tnameEl = document.getElementById('tname-' + formCode);
+    if (tnameEl) tnameEl.textContent = teacher;
+    const avatarEl = document.getElementById('avatar-' + formCode);
+    if (avatarEl) avatarEl.textContent = initials(teacher);
+  } else if (teacherEl) {
+    teacherEl.style.display = 'flex';
+  }
+
+  container.classList.add('visible');
+}
+
+/* ── DELETE ── */
+function renderDeleteList() {
+  const list = document.getElementById('class-list');
+  list.innerHTML = '';
+
+  const loaded = Object.keys(loadedForms);
+  if (loaded.length === 0) {
+    list.innerHTML = '<p class="no-classes">Aucune classe chargée pour le moment.</p>';
+    return;
+  }
+
+  loaded.forEach(fc => {
+    const { students, teacher } = loadedForms[fc];
+    const baseMeta = BASE_CARDS[fc] || BASE_CARDS[fc.slice(0,-1)+'a'] || { label: fc };
+    const row = document.createElement('div');
+    row.className = 'class-row';
+    row.id = 'row-' + fc;
+    row.innerHTML = `
+      <div class="class-row-info">
+        <span class="class-row-code">${baseMeta.label} – ${fc}</span>
+        <span class="class-row-detail">${students.length} élève${students.length > 1 ? 's' : ''}${teacher ? ' · ' + teacher : ''}</span>
+      </div>
+      <button class="btn-delete-one" onclick="deleteClass('${fc}')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
+          <path d="M10 11v6M14 11v6"/>
+          <path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/>
+        </svg>
+        Supprimer
+      </button>`;
+    list.appendChild(row);
+  });
+}
+
+function deleteClass(fc) {
+  const isExtra = !BASE_CARDS[fc]; // "b" classes are dynamic
+  delete loadedForms[fc];
+
+  if (isExtra) {
+    // Remove the dynamically created card entirely
+    const card = document.getElementById('card-' + fc);
+    if (card) card.remove();
+  } else {
+    // Reset the base card
+    const container = document.getElementById('eleves-' + fc);
+    if (container) { container.innerHTML = ''; container.classList.remove('visible'); }
+    const subEl = document.getElementById('sub-' + fc);
+    if (subEl) subEl.textContent = 'Classe ' + fc;
+    const teacherEl = document.getElementById('teacher-' + fc);
+    if (teacherEl) teacherEl.style.display = 'none';
+  }
+
+  updateDeleteButton();
+  saveFormsToStorage();
+  renderDeleteList();
+}
+
+function updateDeleteButton() {
+  const btn = document.getElementById('btn-delete');
+  if (Object.keys(loadedForms).length > 0) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+}
+
+/* ── UTILS ── */
+function capitalize(str) {
+  if (!str) return '';
+  return str.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+}
+
+// Restore classes from localStorage on page load
+// ── LOAD FROM SHEET ──────────────────────────────────────────────────────────
+async function loadFromSheet() {
+  const btn = document.getElementById('btn-load-sheet');
+  const orig = btn.innerHTML;
+  btn.innerHTML = '⏳ Chargement…';
+  btn.disabled = true;
+
+  try {
+    // Fetch all rows from Apps Script
+    const resp = await fetch('/api/save?action=getAll');
+    const json = await resp.json();
+
+    if (!json.success || !json.rows || !json.rows.length) {
+      alert('Aucune donnée trouvée dans le Sheet. Importez d\'abord le fichier Excel.');
+      return;
+    }
+
+    // Group by classe
+    const byClasse = {};
+    json.rows.forEach(row => {
+      const fc = row.classe;
+      if (!fc) return;
+      if (!byClasse[fc]) byClasse[fc] = { students: [], teacher: '' };
+      // Extract teacher and student info from inputs
+      const inputs = (row.payload && row.payload.inputs) || {};
+      if (inputs.enseignante && !byClasse[fc].teacher) byClasse[fc].teacher = inputs.enseignante;
+      if (inputs.teacher && !byClasse[fc].teacher) byClasse[fc].teacher = inputs.teacher;
+      byClasse[fc].students.push({
+        id:       row.schoolId,
+        surname:  (inputs['nom-eleve'] || row.nom || '').split(' ').slice(1).join(' '),
+        forename: (inputs['nom-eleve'] || row.nom || '').split(' ')[0],
+        dob:      inputs.ddn || '',
+        formCode: fc,
+        teacher:  byClasse[fc].teacher
+      });
+    });
+
+    if (!Object.keys(byClasse).length) {
+      alert('Aucune classe trouvée dans le Sheet.');
+      return;
+    }
+
+    // Render cards for each class
+    Object.entries(byClasse).forEach(([fc, { students, teacher }]) => {
+      loadedForms[fc] = { students, teacher };
+      ensureCard(fc, teacher);
+      renderStudents(fc, students, teacher);
+    });
+
+    updateDeleteButton();
+    saveFormsToStorage();
+
+    // Store all students in sessionStorage for bulletin pre-fill
+    const allStudentsMap = {};
+    Object.values(byClasse).forEach(({ students }) => {
+      students.forEach(s => { allStudentsMap[s.id] = s; });
+    });
+    try { sessionStorage.setItem('lgb_all_students', JSON.stringify(allStudentsMap)); } catch(e) {}
+
+    btn.innerHTML = '✅ ' + Object.keys(byClasse).length + ' classe(s) chargée(s)';
+    setTimeout(() => { btn.innerHTML = orig; btn.disabled = false; }, 3000);
+
+  } catch(err) {
+    alert('Erreur : ' + err.message);
+    btn.innerHTML = orig;
+    btn.disabled = false;
+  }
+}
+
+window.addEventListener('load', restoreFormsFromStorage);
+</script>
+
+</body>
+</html>
